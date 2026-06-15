@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio Data Analyst – Visualisation de données, SQL, Python, Power BI. Découvrez mes projets et compétences en analyse de données.">
+    <title>Portfolio – Data Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-icon">◈</span> DataPortfolio
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active">Accueil</a></li>
+                <li><a href="#about" class="nav-link">À propos</a></li>
+                <li><a href="#skills" class="nav-link">Compétences</a></li>
+                <li><a href="#projects" class="nav-link">Projets</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-tag">Bonjour, je suis</p>
+            <h1 class="hero-title">
+                <span class="hero-name">Dylan MALIS</span>
+                <span class="hero-role">Data Analyst / Futur Data Engineer</span>
+            </h1>
+            <p class="hero-description">
+                De la collecte à la visualisation, j'exploite la donnée pour éclairer la prise de décision.<br>
+                SQL · Python · GCP · DBT · Power BI · Machine Learning
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+                <a href="#contact" class="btn btn-outline">Me contacter</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="3">0</span>+
+                    <span class="stat-label">Projets réalisés</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="2">0</span>+
+                    <span class="stat-label">Années d'expérience en ESN (recrutement)</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="8">0</span>+
+                    <span class="stat-label">Outils maîtrisés</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ ABOUT ═══════════ -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">À propos</h2>
+            <p class="section-subtitle">Mon parcours & ma vision</p>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        Curieux de nature et passionné par l'analyse, j'aime comprendre comment les données peuvent
+                        répondre à des problématiques concrètes. Après une expérience dans le recrutement IT, j'ai
+                        choisi de me spécialiser dans la Data afin de participer directement à la création de solutions
+                        à forte valeur ajoutée.
+                    </p>
+                    <p>
+                        Aujourd'hui, je m'intéresse à l'ensemble de la chaîne de la donnée, de son acquisition à son
+                        exploitation, à travers la Business Intelligence, le Data Engineering et le Machine Learning.
+                    </p>
+                    <p>
+                        Mon objectif : transformer des données complexes en outils d'aide à la décision simples, fiables
+                        et utiles aux métiers.
+                    </p>
+                    <a href="CV_Dylan_MALIS_2026_Data Analyst_Engineer.pdf" class="btn btn-primary"
+                        style="margin-top: 1.5rem;">Télécharger mon CV</a>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-card">
+                        <span class="highlight-icon">📊</span>
+                        <h3>Data Visualisation</h3>
+                        <p>Création de dashboards interactifs pour le pilotage d'activité</p>
+                    </div>
+                    <div class="highlight-card">
+                        <span class="highlight-icon">🔍</span>
+                        <h3>Analyse exploratoire</h3>
+                        <p>Identification de tendances et de patterns dans les données</p>
+                    </div>
+                    <div class="highlight-card">
+                        <span class="highlight-icon">⚙️</span>
+                        <h3>Automatisation</h3>
+                        <p>Scripts Python pour nettoyer, transformer et modéliser les données</p>
+                    </div>
+                    <div class="highlight-card">
+                        <span class="highlight-icon">🔧</span>
+                        <h3>ETL/ELT</h3>
+                        <p>Pipelines pour l'intégration, la transformation et la mise à disposition des données</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SKILLS ═══════════ -->
+    <section class="section section-alt" id="skills">
+        <div class="container">
+            <h2 class="section-title">Compétences</h2>
+            <p class="section-subtitle">Technologies & outils que je maîtrise</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="70"></div>
+                    </div>
+                    <span class="skill-level">Intermédiaire</span>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>SQL</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="90"></div>
+                    </div>
+                    <span class="skill-level">Avancé</span>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Power BI</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="85"></div>
+                    </div>
+                    <span class="skill-level">Avancé</span>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📈</div>
+                    <h3>Tableau</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="30"></div>
+                    </div>
+                    <span class="skill-level">Débutant</span>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>GCP / Big Query</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="35"></div>
+                    </div>
+                    <span class="skill-level">Débutant</span>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔢</div>
+                    <h3>Excel / Fonction</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="90"></div>
+                    </div>
+                    <span class="skill-level">Avancé</span>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🧠</div>
+                    <h3>Machine Learning</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="65"></div>
+                    </div>
+                    <span class="skill-level">Intermédiaire</span>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Talend / Talaxie</h3>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="40"></div>
+                    </div>
+                    <span class="skill-level">Débutant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ PROJECTS ═══════════ -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Projets</h2>
+            <p class="section-subtitle">Découvrez mes réalisations</p>
+
+            <!-- Tabs -->
+            <div class="tabs" id="projectTabs">
+                <button class="tab active" data-filter="all">Tous</button>
+                <button class="tab" data-filter="python">Python</button>
+                <button class="tab" data-filter="sql">SQL</button>
+                <button class="tab" data-filter="pb">Power BI</button>
+                <button class="tab" data-filter="str">Streamlit</button>
+                <button class="tab" data-filter="qlk">Qlick Sense</button>
+                <button class="tab" data-filter="dbt">DBT</button>
+                <button class="tab" data-filter="gcp">GCP / Big Query</button>
+                <button class="tab" data-filter="tal">Talaxie Open Studio</button>
+                <button class="tab" data-filter="ml">Machine Learning</button>
+
+            </div>
+
+            <!-- Project cards -->
+            <div class="projects-grid" id="projectsGrid">
+
+                <!-- Project 1 -->
+                <article class="project-card" data-category="sql pb">
+                    <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <span class="project-emoji">🗄️📊</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Power BI</span>
+
+                        </div>
+                        <h3 class="project-title">Projet Toys and Models</h3>
+                        <p class="project-desc">
+                            Exploration et visualisation d'une base de donnée de 100k+ lignes. Construction d'un cube de
+                            donnée tabulaire et d'un dashboard décisionnel sur Power BI.
+
+                        </p>
+                        <div class="project-links">
+                            <a href="toys-and-model.html" class="project-link">Voir le projet →</a>
+
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card" data-category="python str ml sql">
+                    <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <span class="project-emoji">🗄️🐍🧠🚀</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Streamlit</span>
+                            <span class="tag">Machine Learning</span>
+
+                        </div>
+                        <h3 class="project-title">Projet application Cinéma Eden</h3>
+                        <p class="project-desc">
+                            Création d'une application Streamlit pour le cinéma Eden permettant de recommander des films
+                            au gérant en fonction des préférences des spectateurs.
+                            Le projet utilise un algorithme de machine learning non supervisé pour proposer des films
+                            similaires à ceux déjà appréciés.
+                        </p>
+                        <div class="project-links">
+                            <a href="cinema_eden.html" class="project-link">Voir le projet →</a>
+                            <a href="https://cinemaedenapp-gwjn4p4zndd25fcccxawb9.streamlit.app/"
+                                class="project-link secondary">Voir l'application →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card" data-category="ml python pb dbt gcp">
+                    <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <span class="project-emoji">🐍⚙️🧠📊</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">DBT</span>
+                            <span class="tag">GCP / Big Query</span>
+                            <span class="tag">Power BI</span>
+                            <span class="tag">Machine Learning</span>
+                        </div>
+                        <h3 class="project-title">Projet Exoplanet Life</h3>
+                        <p class="project-desc">
+                            Extraction des exoplanètes via l'API TAP de la NASA, avec transformation des données via
+                            Pandas, DBT et BigQuery pour construire un modèle analytique en cube tabulaire.
+                            Développement d'un algorithme supervisé de détection de planètes habitables, intégré dans
+                            Power BI via Power Query, avec restitution des résultats dans un dashboard interactif.
+
+                        </p>
+                        <div class="project-links">
+                            <a href="exoplanetlife.html" class="project-link">Voir le projet →</a>
+
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card" data-category="python qlk tal">
+                    <div class="project-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <span class="project-emoji">🔄</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Talaxie Open Studio</span>
+                            <span class="tag">Qlick Sense</span>
+                        </div>
+                        <h3 class="project-title">Projet Ants Species distribution</h3>
+                        <p class="project-desc">
+                            Extraction et transformation de données scientifiques avec Talaxie Open Studio afin de
+                            concevoir un dashboard et générer des insights sur la répartition des espèces et genres de
+                            fourmis via Qlik Sense.
+                        </p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">En cours →</a>
+
+                        </div>
+                    </div>
+                </article>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CONTACT ═══════════ -->
+    <section class="section section-alt" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-subtitle">Envie de collaborer ? Contactez-moi !</p>
+            <div class="contact-grid">
+                <form class="contact-form" action="https://formsubmit.co/dylanmalisd@gmail.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="Nouveau message depuis mon portfolio">
+                    <input type="hidden" name="_template" value="table">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet</label>
+                        <input type="text" id="subject" name="subject" placeholder="Sujet de votre message">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Votre message..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Envoyer le message</button>
+                </form>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <span class="contact-icon">📧</span>
+                        <h3>Email</h3>
+                        <p>dylanmalisd@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <span class="contact-icon">💼</span>
+                        <h3>LinkedIn</h3>
+                        <p>www.linkedin.com/in/dylan-malis</p>
+                    </div>
+                    <div class="contact-card">
+                        <span class="contact-icon">🐙</span>
+                        <h3>GitHub</h3>
+                        <p>https://github.com/dylanmalis-collab</p>
+                    </div>
+                    <div class="contact-card">
+                        <span class="contact-icon">📍</span>
+                        <h3>Localisation</h3>
+                        <p>Toulouse, France</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 DataPortfolio – Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Toys and Models – Dylan MALIS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --bg-card: #111827;
+            --bg-section: #0f1525;
+            --surface: #1e293b;
+            --border: rgba(255, 255, 255, .06);
+
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-heading: #f8fafc;
+
+            --accent: #818cf8;
+            --accent-hover: #a5b4fc;
+
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+
+            --radius: 16px;
+            --radius-lg: 24px;
+
+            --shadow: 0 10px 40px rgba(0, 0, 0, .35);
+
+            --font: 'Inter', sans-serif;
+
+            --transition: .3s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(11, 15, 25, .85);
+            backdrop-filter: blur(14px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            height: 80px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+
+        .back-btn {
+            padding: .8rem 1.4rem;
+            border-radius: 999px;
+
+            background: var(--gradient-2);
+
+            color: white;
+            font-weight: 600;
+
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 7rem 0 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            width: 500px;
+            height: 500px;
+
+            background: #667eea;
+
+            filter: blur(120px);
+            opacity: .15;
+
+            top: -150px;
+            left: -100px;
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+            width: 400px;
+            height: 400px;
+
+            background: #c084fc;
+
+            filter: blur(120px);
+            opacity: .15;
+
+            right: -100px;
+            bottom: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-badge {
+            display: inline-block;
+
+            padding: .5rem 1rem;
+
+            border-radius: 999px;
+
+            background: rgba(129, 140, 248, .15);
+
+            color: var(--accent-hover);
+
+            font-size: .85rem;
+            font-weight: 600;
+
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+
+            margin-bottom: 1rem;
+
+            color: var(--text-heading);
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: auto;
+
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-alt {
+            background: var(--bg-section);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+
+            margin-bottom: 2rem;
+
+            color: var(--text-heading);
+        }
+
+        /* CONTEXT */
+
+        .context-card {
+            background: var(--bg-card);
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius-lg);
+
+            padding: 2rem;
+
+            box-shadow: var(--shadow);
+        }
+
+        .context-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .context-grid {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .mini-card {
+            width: 100%;
+            max-width: 900px;
+
+            background: rgba(255, 255, 255, .02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            padding: 1.5rem;
+
+            box-sizing: border-box;
+        }
+
+        .mini-card h3 {
+            margin-bottom: .7rem;
+            color: var(--text-heading);
+        }
+
+        .mini-card p {
+            margin-bottom: 1rem;
+            font-size: .92rem;
+        }
+
+        .mini-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* CODE BLOCK */
+
+        .code-wrapper {
+            background: #05070d;
+
+            border-radius: var(--radius-lg);
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255, 255, 255, .08);
+
+            box-shadow: var(--shadow);
+        }
+
+        .code-header {
+            height: 50px;
+
+            background: #111827;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 1rem;
+
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .dots {
+            display: flex;
+            gap: .5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background: #ff5f56;
+        }
+
+        .yellow {
+            background: #ffbd2e;
+        }
+
+        .green {
+            background: #27c93f;
+        }
+
+        pre {
+            overflow-x: auto;
+            padding: 2rem;
+        }
+
+        code {
+            color: #d1d5db;
+
+            font-family: Consolas, monospace;
+            font-size: .92rem;
+            line-height: 1.8;
+        }
+
+        .sql-keyword {
+            color: #c084fc;
+        }
+
+        .sql-table {
+            color: #38bdf8;
+        }
+
+        .sql-func {
+            color: #facc15;
+        }
+
+        /* GALLERY */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+
+            display: block;
+
+            padding: 12px 12px 0 12px;
+            box-sizing: border-box;
+
+            background: #0b0f19;
+        }
+
+        .gallery-caption {
+            padding: 1rem 1.2rem;
+            color: var(--text-muted);
+            font-size: .9rem;
+            text-align: center;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--text-muted);
+        }
+
+        @media(max-width:768px) {
+
+            .hero {
+                padding-top: 5rem;
+            }
+
+            pre {
+                padding: 1.2rem;
+            }
+
+        }
+
+        .code-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .code-tab {
+            padding: 0.6rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .code-tab:hover {
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .code-tab.active {
+            background: var(--gradient-2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .code-content {
+            display: none;
+        }
+
+        .code-content.active {
+            display: block;
+        }
+
+        /* LIGHTBOX */
+
+        .gallery-image {
+            cursor: pointer;
+        }
+
+        .lightbox {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.9);
+
+            z-index: 9999;
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 95vh;
+
+            width: auto;
+            height: auto;
+
+            object-fit: contain;
+
+            border-radius: 12px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+
+            top: 20px;
+            right: 30px;
+
+            font-size: 2rem;
+            color: white;
+
+            cursor: pointer;
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tool {
+            background-color: #1f2937;
+            /* couleur fond */
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            /* effet bulle */
+            font-size: 14px;
+            display: inline-block;
+            transition: 0.2s;
+            border: 1px solid #374151;
+        }
+
+        .tool:hover {
+            background-color: #3b82f6;
+            /* effet hover bleu */
+            cursor: pointer;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                ◈ Dylan MALIS
+            </a>
+
+            <a href="index.html#projects" class="back-btn">
+                ← Retour aux projets
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="container hero-content">
+
+            <div class="project-badge">
+                SQL • API • Python • DBT • GCP / Bigquery • Machine Learning • Power BI • Data Analysis
+            </div>
+
+            <h1>Projet Exoplanet Life</h1>
+
+            <p>
+                Extraction des données d'exoplanètes via l'API TAP de la NASA, puis transformation avec Python et DBT
+                afin de structurer un modèle analytique sur GCP. Développement d'un modèle de machine
+                learning supervisé permettant de prédire la probabilité d'habitabilité d'une exoplanète, intégré et
+                exploité dans Power BI via Power Query pour la restitution des résultats et l'analyse décisionnelle.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- PARTIE 1 -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Présentation du projet
+            </h2>
+
+            <div class="context-grid">
+
+                <!-- CONTEXTE -->
+
+                <div class="mini-card">
+                    <h3>📌 Contexte</h3>
+
+                    <p>
+                        À partir de données d'exoplanètes issues de la NASA (API TAP), l'objectif est d'exploiter des
+                        données scientifiques multi-variables afin d'étudier les caractéristiques physiques et orbitales
+                        des planètes observées.
+                    </p>
+
+                    <p>
+                        Le projet consiste à structurer ces données brutes en un modèle analytique exploitable via
+                        Python et DBT, puis à les intégrer dans un environnement décisionnel sur Power BI afin de
+                        permettre leur analyse et leur visualisation.
+                    </p>
+                </div>
+
+                <!-- OBJECTIF -->
+
+                <div class="mini-card">
+                    <h3>🎯 Objectif</h3>
+                    <ul>
+
+                        <li>Explorer et comprendre les données d'exoplanètes afin d'identifier les variables clés liées
+                            à leur composition et leur environnement.</li>
+                        <li>Transformer et structurer les données en un modèle analytique cohérent (cube tabulaire)
+                            exploitable pour l'analyse.</li>
+                        <li>Développer un modèle de machine learning supervisé permettant de prédire la probabilité de
+                            présence de vie sur une exoplanète.</li>
+                        <li>Intégrer et exploiter le modèle dans Power BI afin de fournir une visualisation claire et
+                            exploitable pour l'analyse et l'aide à la décision scientifique.</li>
+                    </ul>
+
+                </div>
+
+                <!-- METHODOLOGIE -->
+
+                <div class="mini-card">
+                    <h3>🧠 Méthodologie</h3>
+
+                    <p>
+                        Le projet a été réalisé avec une approche mêlant Data Engineering, Machine Learning et Business
+                        Intelligence en plusieurs étapes :
+
+                    </p>
+
+                    <ul>
+                        <li>Extraction des données d'exoplanètes via l'API TAP de la NASA.</li>
+                        <li>Enrichissement du dataset avec une source complémentaire de la NASA afin de compléter
+                            certaines caractéristiques stellaires manquantes.</li>
+                        <li>Nettoyage, filtrage et transformation des données avec Python, incluant le calcul de
+                            variables astrophysiques manquantes.</li>
+                        <li>Développement d'un algorithme permettant d'identifier les exoplanètes potentiellement
+                            habitables afin de générer la variable cible utilisée pour l'apprentissage supervisé.</li>
+                        <li>Construction d'un modèle analytique avec DBT pour structurer les données et faciliter leur
+                            exploitation.</li>
+                        <li>Entraînement d'un modèle de classification supervisée XGBoost pour prédire la probabilité
+                            d'habitabilité des exoplanètes.</li>
+                        <li>Déploiement du modèle au format Pickle (.pkl) et intégration des prédictions directement
+                            dans Power BI via Python et Power Query.</li>
+                        <li>Création d'un dashboard interactif permettant d'explorer les exoplanètes, leurs
+                            caractéristiques et leur potentiel d'habitabilité.</li>
+
+
+
+                    </ul>
+
+
+
+
+                </div>
+
+                <!-- OUTILS -->
+
+                <div class="mini-card">
+                    <h3>⚙️ Outils & Technologies</h3>
+
+                    <div class="tools">
+                        <span class="tool">VSCode</span>
+                        <span class="tool">Git/GitHub</span>
+                        <span class="tool">API</span>
+                        <span class="tool">Python</span>
+                        <span class="tool">Pandas/NumPy</span>
+                        <span class="tool">Scikit-Learn</span>
+                        <span class="tool">XGBoost</span>
+                        <span class="tool">SQL</span>
+                        <span class="tool">DBT</span>
+                        <span class="tool">GCP/BigQuery</span>
+                        <span class="tool">Power BI</span>
+
+                    </div>
+
+
+                </div>
+
+                <!-- RESULTATS -->
+
+                <div class="mini-card">
+                    <h3>📈 Résultats & Apports</h3>
+
+                    <p>
+                        Détection automatisée des exoplanètes potentiellement habitables grâce à un modèle de Machine
+                        Learning supervisé (XGBoost), combinée à un dashboard interactif permettant d'explorer les
+                        caractéristiques des planètes et de leurs étoiles hôtes. Le projet fournit une aide à l'analyse
+                        scientifique en identifiant rapidement les candidats les plus prometteurs à partir des données
+                        de la NASA.
+                    </p>
+
+
+
+                </div>
+
+                <div class="mini-card">
+                    <h3>💹 Compétences développées</h3>
+                    <ul>
+                        <li>Data Engineering — Collecte, enrichissement et transformation de données astrophysiques
+                            issues de plusieurs sources NASA</li>
+                        <li>Modélisation analytique — Construction d'un modèle de données avec DBT pour faciliter
+                            l'analyse décisionnelle</li>
+                        <li>Feature Engineering — Création de variables et d'indicateurs d'habitabilité à partir de
+                            caractéristiques planétaires et stellaires</li>
+                        <li>Machine Learning — Entraînement et déploiement d'un modèle supervisé XGBoost de prédiction
+                            d'habitabilité</li>
+                        <li>Power BI — Conception d'un dashboard interactif intégrant les prédictions du modèle et
+                            l'exploration des exoplanètes</li>
+                    </ul>
+
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PARTIE 3 -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Visualisations & dashboards
+            </h2>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="captureexop1.png" alt="" class="gallery-image">
+                    <div class="gallery-caption">
+                        Instruments & Découvertes
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="captureexop2.png" alt="" class="gallery-image">
+                    <div class="gallery-caption">
+                        Analyse des exoplanètes
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="captureexop3.png" alt="" class="gallery-image">
+                    <div class="gallery-caption">
+                        Analyse des systèmes stellaires
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="captureexop4.png" alt="" class="gallery-image">
+                    <div class="gallery-caption">
+                        Usage du modèle ExoplanetLife
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PARTIE 2 -->
+
+    <section class="section section-alt">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Pipeline de données et conception du modèle de Machine Learning
+            </h2>
+
+            <!-- TABS -->
+
+            <div class="code-tabs">
+
+                <button class="code-tab active" data-tab="tren">
+                    Transformation & Enrichissement
+                </button>
+
+                <button class="code-tab" data-tab="dbt">
+                    Pipeline DBT & Modélisation dimensionnelle
+                </button>
+
+                <button class="code-tab" data-tab="ml">
+                    Conception et entraînement du modèle
+                </button>
+
+                <button class="code-tab" data-tab="pb">
+                    Intégration à Power BI
+                </button>
+
+            </div>
+
+            <div class="code-wrapper">
+
+                <div class="code-header">
+                    <div class="dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 1 -->
+
+                <div class="code-content active" id="tren">
+
+                    <pre><code>
+# ===============================================================
+# PHASE : Acquisition et intégration des données exoplanètes
+#
+# Objectif :
+# - Collecter les données depuis l'API NASA (TAP)
+# - Enrichir les données avec des sources astrophysiques complémentaires
+# - Nettoyer, normaliser et structurer les variables physiques
+# - Produire un dataset exploitable pour l'analyse et la modélisation
+# ===============================================================
+
+import pandas as pd
+import numpy as np
+import requests
+
+# ===============================================================
+# 1. COLLECTE DES DONNÉES
+# ===============================================================
+
+url = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+pscomppars&format=csv"
+df1 = pd.read_csv(url)
+
+url2 = "https://raw.githubusercontent.com/dylanmalis-collab/Exoplanet_Life/refs/heads/main/exoplanet_hosts_spectype_clean.csv"
+df2 = pd.read_csv(url2)
+
+# ===============================================================
+# 2. FUSION & NETTOYAGE INITIAL
+# ===============================================================
+
+df = df1.merge(
+    df2[['hostname', 'st_spectype']],
+    on='hostname',
+    how='left',
+    suffixes=('', '_new')
+)
+
+df['st_spectype'] = df['st_spectype'].fillna(df['st_spectype_new'])
+df = df.drop(columns=['st_spectype_new'])
+df = df.drop_duplicates()
+
+# ===============================================================
+# 3. NORMALISATION DES TYPES D'ÉTOILES
+# ===============================================================
+
+def map_spectral_type(x):
+    if pd.isna(x):
+        return "Unknown"
+
+    x = str(x).upper()
+
+    if "WD" in x or "DQ" in x or "DC" in x:
+        return "White Dwarf"
+    if "O" in x: return "O"
+    if "B" in x: return "B"
+    if "A" in x: return "A"
+    if "F" in x: return "F"
+    if "G" in x: return "G"
+    if "K" in x: return "K"
+    if "M" in x: return "M"
+
+    return "Other"
+
+df["st_spectype_group"] = df["st_spectype"].apply(map_spectral_type)
+
+df["st_spectype_group_en"] = df["st_spectype_group"].replace("Unknown", "M")
+
+# ===============================================================
+# 4. FEATURES STELLAIRES
+# ===============================================================
+
+df["st_lum_lin"] = 10 ** df["st_lum"]
+
+df["st_lum_lin_calc"] = df["st_lum_lin"].fillna(
+    df.groupby("st_spectype_group_en")["st_lum_lin"].transform("median")
+)
+
+# ===============================================================
+# 5. FEATURES PLANÉTAIRES (PHYSIQUE)
+# ===============================================================
+
+df["pl_insol_calc"] = df["pl_insol"].fillna(
+    df["st_lum_lin_calc"] / (df["pl_orbsmax"] ** 2)
+)
+
+df["pl_eqt_calc"] = df["pl_eqt"].fillna(
+    255 * (df["pl_insol_calc"] ** 0.25)
+)
+
+df["pl_orbsmax_calc"] = df["pl_orbsmax"].fillna(
+    np.sqrt(df["st_lum_lin_calc"] / df["pl_insol_calc"])
+)
+
+df["pl_orbsmax_calc"] = df["pl_orbsmax_calc"].fillna(
+    np.sqrt(df["st_lum_lin_calc"] / ((df["pl_eqt_calc"] / 255) ** 4))
+)
+
+# ===============================================================
+# 6. PROPRIÉTÉS PHYSIQUES
+# ===============================================================
+
+df["Gravity_G_earth"] = df["pl_bmasse"] / (df["pl_rade"] ** 2)
+
+# ===============================================================
+# 7. IMPUTATION PHYSIQUE ITERATIVE
+# ===============================================================
+
+def impute_planets(df, max_iter=10):
+    df = df.copy()
+
+    cols = ["Gravity_G_earth_calc", "pl_dens_calc", "pl_bmasse_calc"]
+
+    df["pl_bmasse_calc"] = df.get("pl_bmasse_calc", df["pl_bmasse"])
+    df["Gravity_G_earth_calc"] = df.get("Gravity_G_earth_calc", df["Gravity_G_earth"])
+    df["pl_dens_calc"] = df.get("pl_dens_calc", df["pl_dens"])
+
+    for _ in range(max_iter):
+
+        before = df[cols].isna().sum().sum()
+
+        mask = df["pl_bmasse_calc"].notna() & df["pl_rade"].notna()
+
+        df.loc[mask & df["Gravity_G_earth_calc"].isna(), "Gravity_G_earth_calc"] = (
+            df["pl_bmasse_calc"] / (df["pl_rade"] ** 2)
+        )
+
+        df.loc[mask & df["pl_dens_calc"].isna(), "pl_dens_calc"] = (
+            (df["pl_bmasse_calc"] / (df["pl_rade"] ** 3)) * 5.51
+        )
+
+        mask2 = df["pl_dens_calc"].notna() & df["pl_rade"].notna()
+
+        df.loc[mask2 & df["pl_bmasse_calc"].isna(), "pl_bmasse_calc"] = (
+            (df["pl_dens_calc"] / 5.51) * (df["pl_rade"] ** 3)
+        )
+
+        df.loc[
+            df["Gravity_G_earth_calc"].notna() &
+            df["pl_rade"].notna() &
+            df["pl_bmasse_calc"].isna(),
+            "pl_bmasse_calc"
+        ] = df["Gravity_G_earth_calc"] * (df["pl_rade"] ** 2)
+
+        after = df[cols].isna().sum().sum()
+
+        if before == after:
+            break
+
+    return df
+
+df = impute_planets(df)
+
+# ===============================================================
+# 8. FEATURES SCIENTIFIQUES
+# ===============================================================
+
+df["Masse_10^24kg_calc"] = df["pl_bmasse_calc"] * 5.972
+
+df["Score_roch"] = df["pl_dens_calc"] * (1 / df["pl_rade"]) ** 3
+
+df["pl_type"] = np.where(
+    (df["Score_roch"] > 2.2) & (df["pl_rade"] <= 1.7),
+    "Rocheuse",
+    "Gazeuse/Mixte"
+)
+
+df["sim_earth"] = (
+    (1 - np.abs((df["pl_rade"] - 1) / (df["pl_rade"] + 1))) ** 0.57 *
+    (1 - np.abs((df["pl_dens_calc"] - 5.51) / (df["pl_dens_calc"] + 5.51))) ** 1.07 *
+    (1 - np.abs((df["Gravity_G_earth_calc"] - 1) / (df["Gravity_G_earth_calc"] + 1))) ** 0.70 *
+    (1 - np.abs((df["pl_eqt_calc"] - 288) / (df["pl_eqt_calc"] + 288))) ** 5.58
+) ** 0.25
+
+df["eau_possible"] = df["pl_insol_calc"].between(0.5, 1.5).astype(int)
+
+# ===============================================================
+# 9. DATASET FINAL PRÊT POUR MODÉLISATION
+# ===============================================================
+
+df.head()
+</code></pre>
+
+                </div>
+
+                <!-- TAB 2 -->
+
+                <div class="code-content" id="dbt">
+
+                    <pre><code>
+-- ===============================================================
+-- PROJET : EXOPLANET LIFE
+-- PIPELINE DE DONNÉES (VUE CONSOLIDÉE DU WORKFLOW DBT)
+--
+-- OBJECTIF :
+-- Présenter l'ensemble du pipeline de transformation des données
+-- exoplanètes (NASA) dans un format unique à des fins pédagogiques
+-- et analytiques :
+--
+-- - Staging : standardisation et intégration des données brutes
+-- - Intermediate : structuration analytique et création des dimensions
+-- - Mart : exposition des tables finales pour BI / ML
+--
+-- REMARQUE :
+-- Ce fichier regroupe plusieurs couches dbt habituellement séparées
+-- en plusieurs modèles pour des raisons de lisibilité pédagogique.
+-- ===============================================================
+
+
+-- ===============================================================
+-- 1. STAGING LAYER
+-- Intégration et standardisation des données NASA
+-- ===============================================================
+
+{{ config(materialized='view') }}
+
+select
+    {{ dbt_utils.generate_surrogate_key(['pl_name']) }} as planete_sk,
+    pl_name as nom_planete,
+
+    {{ dbt_utils.generate_surrogate_key(['hostname']) }} as systeme_sk,
+    hostname as nom_etoile_hote,
+    hd_name as nom_hd,
+    hip_name as nom_hipparcos,
+    tic_id as id_tic,
+    gaia_dr2_id as id_gaia_dr2,
+    gaia_dr3_id as id_gaia_dr3,
+
+    sy_snum as nb_etoiles_systeme,
+    sy_pnum as nb_planetes_systeme,
+    sy_mnum as nb_lunes_systeme,
+    cb_flag as systeme_binaire_flag,
+
+    {{ dbt_utils.generate_surrogate_key(['discoverymethod']) }} as methode_sk,
+    discoverymethod as methode_decouverte,
+
+    {{ dbt_utils.generate_surrogate_key(['disc_facility']) }} as instrument_sk,
+    disc_facility as instrument_decouverte,
+
+    disc_year as annee_decouverte,
+    pl_controv_flag as planete_controversee_flag,
+
+    pl_orbper as periode_orbitale_jours,
+    pl_rade as rayon_terre,
+    pl_radj as rayon_jupiter,
+    pl_bmasse as masse_terre,
+    pl_bmassj as masse_jupiter,
+    pl_dens as densite_planete,
+    pl_orbeccen as excentricite_orbite,
+    pl_insol as flux_energie_recu,
+    pl_eqt as temperature_equilibre,
+
+    st_spectype as type_spectral_etoile,
+    st_teff as temperature_etoile,
+    st_rad as rayon_etoile,
+    st_mass as masse_etoile,
+    st_lum as luminosite_etoile,
+
+    ra as ascension_droite,
+    dec as declinaison,
+    sy_dist as distance_systeme,
+    sy_vmag as magnitude_visible,
+    sy_kmag as magnitude_k,
+    sy_gaiamag as magnitude_gaia
+
+from {{ source('raw', 'raw_exoplanets') }}
+
+
+-- ===============================================================
+-- 2. INTERMEDIATE LAYER
+-- Feature engineering et structuration analytique
+-- ===============================================================
+
+-- FACT TABLE ANALYTIQUE
+with source as (
+
+    select * from {{ ref('stg_exoplanets') }}
+
+)
+
+select
+    planete_sk,
+    systeme_sk,
+    methode_sk,
+    instrument_sk,
+    annee_decouverte,
+
+    periode_orbitale_jours,
+    rayon_terre,
+    rayon_jupiter,
+    masse_terre,
+    masse_jupiter,
+    densite_planete,
+    excentricite_orbite,
+    flux_energie_recu,
+    temperature_equilibre,
+    distance_systeme,
+    luminosite_etoile
+
+from source;
+
+
+-- ===============================================================
+-- DIMENSION : INSTRUMENTS
+-- ===============================================================
+select distinct
+    instrument_sk,
+    instrument_decouverte
+from {{ ref('stg_exoplanets') }};
+
+
+-- ===============================================================
+-- DIMENSION : METHODES DE DÉCOUVERTE
+-- ===============================================================
+select distinct
+    methode_sk,
+    methode_decouverte
+from {{ ref('stg_exoplanets') }};
+
+
+-- ===============================================================
+-- DIMENSION : PLANÈTES
+-- ===============================================================
+select distinct
+    planete_sk,
+    nom_planete,
+    planete_controversee_flag
+from {{ ref('stg_exoplanets') }};
+
+
+-- ===============================================================
+-- DIMENSION : SYSTÈMES STELLAIRES
+-- ===============================================================
+select distinct
+    systeme_sk,
+    nom_etoile_hote,
+    nb_etoiles_systeme,
+    nb_planetes_systeme,
+    distance_systeme,
+    magnitude_visible,
+    magnitude_gaia
+from {{ ref('stg_exoplanets') }};
+
+
+-- ===============================================================
+-- DIMENSION : TYPES D'ÉTOILES
+-- ===============================================================
+select distinct
+    type_etoile_sk,
+    type_spectral_etoile
+from {{ ref('stg_exoplanets') }};
+
+
+-- ===============================================================
+-- 3. MART LAYER
+-- Modèle analytique final prêt pour BI / ML
+-- ===============================================================
+
+{{ config(materialized='table') }}
+
+-- FACT PRINCIPALE
+select * from {{ ref('int_fact_exoplanetes') }};
+
+-- DIM : instruments
+select * from {{ ref('int_instruments') }};
+
+-- DIM : méthodes
+select * from {{ ref('int_methodes') }};
+
+-- DIM : planètes
+select * from {{ ref('int_planetes') }};
+
+-- DIM : systèmes
+select * from {{ ref('int_systemes') }};
+
+-- DIM : types étoiles
+select * from {{ ref('int_types_etoile') }};
+</code></pre>
+
+                </div>
+
+                <!-- TAB 3 -->
+
+                <div class="code-content" id="ml">
+
+                    <pre><code>
+# ===============================================================
+# PROJET : EXOPLANET LIFE
+# MACHINE LEARNING PIPELINE (XGBOOST)
+#
+# OBJECTIF :
+# - Construire un modèle supervisé d'habitabilité des exoplanètes
+# - Transformer des données physiques en features exploitables
+# - Entraîner un modèle XGBoost robuste
+# - Tester la généralisation sur le système solaire + planète fictive (Harmonia)
+# ===============================================================
+
+import pandas as pd
+import numpy as np
+
+# ===============================================================
+# 1. CHARGEMENT DU DATASET FINAL ENRICHI
+# ===============================================================
+
+url = "https://raw.githubusercontent.com/dylanmalis-collab/Exoplanet_Life/refs/heads/elt_v2/Exoplanet_DBT/data_exports/raw_exoplanets_enriched.csv"
+df = pd.read_csv(url)
+
+# ===============================================================
+# 2. SÉLECTION DES FEATURES (DATASET MODÉLISATION)
+# ===============================================================
+
+features = [
+    "pl_orbsmax_calc", "pl_rade", "pl_bmasse_calc", "pl_dens_calc",
+    "pl_orbeccen", "pl_insol_calc", "pl_eqt_calc",
+    "st_spectype_group_en", "st_teff", "st_rad", "st_mass",
+    "st_met", "st_lum_lin_calc", "st_dens",
+    "Gravity_G_earth_calc", "sim_earth", "eau_possible"
+]
+
+target = "pt_habitable"
+
+df_model = df[features + [target]].copy()
+
+# ===============================================================
+# 3. FEATURE ENGINEERING / IMPUTATION
+# ===============================================================
+
+df_model["pl_orbeccen"] = df_model["pl_orbeccen"].fillna(df_model["pl_orbeccen"].median())
+
+stellar_cols = ["st_teff", "st_mass", "st_rad", "st_met", "st_dens"]
+
+for col in stellar_cols:
+    df_model[col] = df_model.groupby("st_spectype_group_en")[col].transform(
+        lambda x: x.fillna(x.median())
+    )
+    df_model[col] = df_model[col].fillna(df_model[col].median())
+
+df_model["st_lum_calc"] = df_model["st_lum_lin_calc"]
+
+df_model["pl_type"] = df_model["pl_type"].map({
+    "Rocheuse": 1,
+    "Gazeuse/Mixte": 0
+})
+
+# ===============================================================
+# 4. MATRICE D'ENTRAÎNEMENT
+# ===============================================================
+
+X = df_model.drop(columns=[target])
+y = df_model[target]
+
+# ===============================================================
+# 5. TRAIN / TEST SPLIT
+# ===============================================================
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    stratify=y,
+    random_state=42
+)
+
+# ===============================================================
+# 6. MODÈLE XGBOOST
+# ===============================================================
+
+from xgboost import XGBClassifier
+
+model = XGBClassifier(
+    n_estimators=300,
+    max_depth=5,
+    learning_rate=0.05,
+    subsample=1.0,
+    colsample_bytree=0.5,
+    scale_pos_weight=50,
+    random_state=42,
+    tree_method="hist"
+)
+
+model.fit(X_train, y_train)
+
+# ===============================================================
+# 7. ÉVALUATION STANDARD
+# ===============================================================
+
+from sklearn.metrics import classification_report, precision_score, recall_score, f1_score
+
+y_proba = model.predict_proba(X_test)[:, 1]
+y_pred = model.predict(X_test)
+
+print(classification_report(y_test, y_pred))
+
+print("F1 :", f1_score(y_test, y_pred))
+print("Precision :", precision_score(y_test, y_pred))
+print("Recall :", recall_score(y_test, y_pred))
+
+# ===============================================================
+# 8. OPTIMISATION DU THRESHOLD
+# ===============================================================
+
+from sklearn.metrics import precision_recall_curve
+
+precision, recall, thresholds = precision_recall_curve(
+    y_train,
+    model.predict_proba(X_train)[:, 1]
+)
+
+f1_scores = 2 * precision * recall / (precision + recall + 1e-9)
+f1_scores = f1_scores[:-1]
+
+best_threshold = thresholds[np.argmax(f1_scores)]
+
+print("Best threshold:", best_threshold)
+
+# ===============================================================
+# 9. VALIDATION FINAL TEST
+# ===============================================================
+
+y_pred_final = (y_proba >= best_threshold).astype(int)
+
+print("F1 test:", f1_score(y_test, y_pred_final))
+
+# ===============================================================
+# 10. DATASET SYSTÈME SOLAIRE + PLANÈTE HARMONIA
+# ===============================================================
+
+df_solar = pd.DataFrame([
+    # Terre
+    ["Terre", 1.00, 1.00, 1.00, 5.51, 0.0167, 5778, 1, 1, 0, 1, 1.41, 1.00, 1],
+
+    # Mercure
+    ["Mercure", 0.39, 0.383, 0.055, 5.43, 0.205, 5778, 1, 1, 0, 1, 1.41, 0.15, 0],
+
+    # Venus
+    ["Venus", 0.72, 0.949, 0.815, 5.24, 0.0067, 5778, 1, 1, 0, 1, 1.41, 0.85, 0],
+
+    # Mars
+    ["Mars", 1.52, 0.532, 0.107, 3.93, 0.093, 5778, 1, 1, 0, 1, 1.41, 0.75, 0],
+
+    # Jupiter
+    ["Jupiter", 5.20, 11.21, 317.8, 1.33, 0.049, 5778, 1, 1, 0, 1, 1.41, 0.10, 0],
+
+    # Saturne
+    ["Saturne", 9.58, 9.45, 95.2, 0.69, 0.056, 5778, 1, 1, 0, 1, 1.41, 0.08, 0],
+
+    # Uranus
+    ["Uranus", 19.2, 4.01, 14.5, 1.27, 0.047, 5778, 1, 1, 0, 1, 1.41, 0.03, 0],
+
+    # Neptune
+    ["Neptune", 30.05, 3.88, 17.1, 1.64, 0.009, 5778, 1, 1, 0, 1, 1.41, 0.02, 0],
+
+    # Harmonia (planète fictive)
+    ["Harmonia",
+     (1.00 + 1.52 + 0.72) / 3,
+     (1.00 + 0.532 + 0.949) / 3,
+     (1.00 + 0.107 + 0.815) / 3,
+     (5.51 + 3.93 + 5.24) / 3,
+     (0.0167 + 0.093 + 0.0067) / 3,
+     5778, 1, 1, 0, 1,
+     1.41,
+     0.9,
+     1
+    ]
+], columns=[
+    "pl_name", "pl_orbsmax_calc", "pl_rade", "pl_bmasse_calc", "pl_dens_calc",
+    "pl_orbeccen", "st_teff", "st_rad", "st_mass", "st_met",
+    "st_lum_calc", "st_dens", "sim_earth", "pl_insol_calc", "pt_habitable"
+])
+
+X_solar = df_solar.drop(columns=["pl_name"])
+
+df_solar["habitable_pred"] = (
+    model.predict_proba(X_solar)[:, 1] >= best_threshold
+).astype(int)
+
+# ===============================================================
+# 11. SAUVEGARDE MODÈLE
+# ===============================================================
+
+import joblib
+
+joblib.dump(model, "xgboost_exoplanet_model.pkl")
+df_solar.to_csv("solar_system_predictions.csv", index=False)
+</code></pre>
+
+                </div>
+
+                <!-- TAB 4 -->
+
+                <div class="code-content" id="pb">
+
+                    <pre><code>
+# ===============================================================
+# PROJET : EXOPLANET LIFE
+# INTÉGRATION DU MODÈLE XGBOOST DANS POWER BI (POWER QUERY)
+#
+# OBJECTIF :
+# - Charger un modèle ML pré-entraîné (XGBoost)
+# - Appliquer le modèle sur le dataset Power BI
+# - Générer une probabilité d'habitabilité
+# - Produire une classification exploitable dans un dashboard
+# ===============================================================
+
+import joblib
+import pandas as pd
+
+# ===============================================================
+# 1. CHARGEMENT DU MODÈLE
+# ===============================================================
+
+model = joblib.load(r"J:\Projet 3\model_xgb.pkl")
+
+# ===============================================================
+# 2. FEATURES UTILISÉES PAR LE MODÈLE
+# ===============================================================
+
+features = [
+    "pl_orbsmax_calc",
+    "pl_rade",
+    "pl_bmasse_calc",
+    "pl_dens_calc",
+    "pl_orbeccen",
+    "st_teff",
+    "st_rad",
+    "st_mass",
+    "st_met",
+    "st_lum_calc",
+    "st_dens",
+    "sim_earth",
+    "pl_insol_calc"
+]
+
+# ===============================================================
+# 3. THRESHOLD DE DÉCISION (OPTIMISÉ EN TRAINING)
+# ===============================================================
+
+threshold = 0.146453
+
+# ===============================================================
+# 4. PRÉDICTIONS DU MODÈLE
+# ===============================================================
+
+proba = model.predict_proba(dataset[features])[:, 1]
+
+dataset["prediction_proba"] = proba
+
+dataset["prediction"] = (proba >= threshold).astype(int)
+
+# ===============================================================
+# 5. INTERPRÉTATION MÉTIER
+# ===============================================================
+
+dataset["prediction_status"] = dataset["prediction"].map({
+    1: "Habitable",
+    0: "Non habitable"
+})
+
+# ===============================================================
+# 6. OUTPUT POWER BI
+# ===============================================================
+
+dataset
+</code></pre>
+
+
+                </div>
+
+            </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+            © 2026 Dylan MALIS – Portfolio Data Analyst
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+
+        <span class="lightbox-close">&times;</span>
+
+        <img id="lightbox-img" src="" alt="">
+
+    </div>
+    <script>
+
+        // ---------- ONGLETS SQL ----------
+
+        const tabs = document.querySelectorAll(".code-tab");
+        const contents = document.querySelectorAll(".code-content");
+
+        tabs.forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                tabs.forEach(t => t.classList.remove("active"));
+                contents.forEach(c => c.classList.remove("active"));
+
+                tab.classList.add("active");
+
+                const target = tab.dataset.tab;
+                document.getElementById(target).classList.add("active");
+
+            });
+
+        });
+
+        // ---------- LIGHTBOX ----------
+
+        const images = document.querySelectorAll(".gallery-image");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const closeBtn = document.querySelector(".lightbox-close");
+
+        images.forEach(img => {
+
+            img.addEventListener("click", () => {
+
+                lightboxImg.src = img.src;
+                lightbox.classList.add("active");
+
+            });
+
+        });
+
+        closeBtn.addEventListener("click", () => {
+            lightbox.classList.remove("active");
+        });
+
+        lightbox.addEventListener("click", (e) => {
+
+            if (e.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```
